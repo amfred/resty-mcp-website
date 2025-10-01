@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
 async function loadPets() {
     try {
         showLoading(true);
-        const response = await fetch(`${API_BASE_URL}/pets`);
+        const response = await fetch(`${API_BASE_URL}/api/v1/pets/`);
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -109,7 +109,7 @@ function getSpeciesEmoji(species) {
 // Show pet details in modal
 async function showPetDetails(petId) {
     try {
-        const response = await fetch(`${API_BASE_URL}/pets/${petId}`);
+        const response = await fetch(`${API_BASE_URL}/api/v1/pets/${petId}`);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -158,7 +158,7 @@ async function showPetDetails(petId) {
 // Adopt a pet
 async function adoptPet(petId) {
     try {
-        const response = await fetch(`${API_BASE_URL}/pets/${petId}/adopt`, {
+        const response = await fetch(`${API_BASE_URL}/api/v1/pets/${petId}/adopt`, {
             method: 'PUT'
         });
         
